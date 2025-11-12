@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pengarsipan Berkas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      padding: 30px;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #0066cc;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #004d99;
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+      padding: 15px;
+      background: #e6f2ff;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔎 Sistem Pencarian Dosir</h2>
+    <p>Masukkan notas:</p>
+    <input type="number" id="berkasInput" placeholder="Contoh: 12">
+    <button onclick="cariBerkas()">Cari Dosir</button>
+    <div id="hasil" class="result"></div>
+  </div>
+
+  <script>
+    function cariBerkas() {
+      let nomor = parseInt(document.getElementById("berkasInput").value);
+      let hasilDiv = document.getElementById("hasil");
+
+      if (isNaN(nomor) || nomor <= 0) {
+        hasilDiv.innerHTML = "❌ Masukkan nomor berkas yang valid.";
+        return;
+      }
+
+      let berkasPerDosir = 20;
+      let dosirPerLemari = 45;
+
+      // Hitung dosir & lemari
+      let nomorDosir = Math.ceil(nomor / berkasPerDosir);
+      let nomorLemari = Math.ceil(nomorDosir / dosirPerLemari);
+
+      // Hitung rentang berkas dalam dosir tersebut
+      let startBerkas = (nomorDosir - 1) * berkasPerDosir + 1;
+      let endBerkas = nomorDosir * berkasPerDosir;
+
+      hasilDiv.innerHTML = `📂 Berkas nomor <b>${nomor}</b> ada di:<br>
+        ➡️ Lemari <b>${nomorLemari}</b><br>
+        ➡️ Dosir <b>${startBerkas} – ${endBerkas}</b>`;
+    }
+  </script>
+</body>
+</html>
